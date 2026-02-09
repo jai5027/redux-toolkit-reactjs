@@ -8,9 +8,7 @@ function App() {
 
   const [val, setVal] = useState(0)
 
- const data = useSelector(state => state.user.users)
- console.log(data);
- 
+ const data = useSelector(state => state.counter.value)
  
 
  const dispatch = useDispatch()

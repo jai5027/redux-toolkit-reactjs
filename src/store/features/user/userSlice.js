@@ -8,13 +8,14 @@ const initialState = {
 
 const fetchUser = createAsyncThunk(
     'user/fetchUser',
-    async (payload, {rejectWithValue}) => {
+    async () => {
         try {
         const repsones = await fetch('https://jsonplaceholder.typicode.com/users')
         const data = await repsones.json()
         return data
                 } catch (error) {
-        return rejectWithValue    
+             console.log(error);
+               
         }
     }
 )
@@ -35,7 +36,6 @@ const userSlice = createSlice({
         })
         addBuilder.addCase(fetchUser.rejected, (state, action) => {
             state.loading = true
-            state.users = action.payload
         })
     }
 })
